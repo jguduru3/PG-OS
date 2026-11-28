@@ -1,0 +1,96 @@
+name: deploy
+# Runs after CI passes on main (or by hand / on a v* tag).
+#  1. Publishes API + web images to GitHub Container Registry (no setup needed).
+#  2. If Google Cloud is configured, rolls the images out to the existing Cloud Run
+#     services created by deploy/gcp/deploy.sh. Configure once in the repo settings:
+#       Variables: GCP_PROJECT_ID, (optional) GCP_REGION=asia-south1, GCP_AR_REPO=pgcontrol
+#       Secrets:   GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_SERVICE_ACCOUNT
+#     and add required reviewers to the "production" environment for a manual gate.
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  images:
+    name: Publish images (GHCR)
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - id: meta
+        run: |
+          echo "tag=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_OUTPUT"
+          echo "owner=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: API image
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          push: true
+          tags: |
+            ghcr.io/${{ steps.meta.outputs.owner }}/pg-os-api:${{ steps.meta.outputs.tag }}
+            ghcr.io/${{ steps.meta.outputs.owner }}/pg-os-api:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Web image
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          push: true
+          tags: |
+            ghcr.io/${{ steps.meta.outputs.owner }}/pg-os-web:${{ steps.meta.outputs.tag }}
+            ghcr.io/${{ steps.meta.outputs.owner }}/pg-os-web:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  cloud-run:
+    name: Deploy to Cloud Run
+    needs: images
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    environment: production
+    permissions: { contents: read, id-token: write }
+    env:
+      PROJECT: ${{ vars.GCP_PROJECT_ID }}
+      REGION: ${{ vars.GCP_REGION || 'asia-south1' }}
+      AR_REPO: ${{ vars.GCP_AR_REPO || 'pgcontrol' }}
+      TAG: ${{ needs.images.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Build images into Artifact Registry
+        run: |
+          AR="${REGION}-docker.pkg.dev/${PROJECT}/${AR_REPO}"
+          gcloud builds submit backend  --project "$PROJECT" --tag "$AR/api:$TAG" --quiet
+          gcloud builds submit frontend --project "$PROJECT" --tag "$AR/web:$TAG" --quiet
+      - name: Roll out API (keeps existing env, secrets, Cloud SQL wiring)
+        run: gcloud run deploy pgcontrol-api --project "$PROJECT" --region "$REGION" --image "${REGION}-docker.pkg.dev/${PROJECT}/${AR_REPO}/api:$TAG" --quiet
+      - name: Roll out web
+        run: gcloud run deploy pgcontrol-web --project "$PROJECT" --region "$REGION" --image "${REGION}-docker.pkg.dev/${PROJECT}/${AR_REPO}/web:$TAG" --quiet
+      - name: Smoke test
+        run: |
+          URL=$(gcloud run services describe pgcontrol-web --project "$PROJECT" --region "$REGION" --format='value(status.url)')
+          for i in $(seq 1 20); do curl -sf "$URL/" >/dev/null && { echo "web up: $URL"; exit 0; }; sleep 5; done
+          echo "smoke test failed for $URL"; exit 1

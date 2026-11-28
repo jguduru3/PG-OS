@@ -7,3 +7,4 @@ backups/
 __pycache__/
 node_modules/
 frontend/e2e/screenshots/
+.local/

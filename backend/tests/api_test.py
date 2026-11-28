@@ -147,7 +147,7 @@ def main():
     check("beds", "board: 4 occupied, 1 notice, 0 empty", (board["occupied"], board["onNotice"], board["empty"]) == (4, 1, 0), str(board)[:150])
     r = call("POST", f"/api/tenants/{ravi['id']}/app-link", token=owner)
     link = r.json()
-    check("tenants", "app link + WhatsApp (Telugu)", link["link"].startswith("https://") and "wa.me/919876543210" in link["whatsapp"]["link"]
+    check("tenants", "app link + WhatsApp (Telugu)", link["link"].startswith(os.environ.get("PUBLIC_BASE_URL", "http")) and "/t/" in link["link"] and "wa.me/919876543210" in link["whatsapp"]["link"]
           and "నమస్కారం" in link["whatsapp"]["text"], str(link)[:200])
     ravi_token_link = link["link"].rsplit("/", 1)[1]
 

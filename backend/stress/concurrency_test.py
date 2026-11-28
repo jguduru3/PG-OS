@@ -26,7 +26,7 @@ RESULTS = []
 
 
 def sql(q):
-    out = subprocess.run(["psql", DB, "-AtXc", q], capture_output=True, text=True, check=True).stdout.strip()
+    out = subprocess.run(["psql", "-AtXc", q, DB], capture_output=True, text=True, check=True).stdout.strip()
     return out
 
 
@@ -139,7 +139,7 @@ def main():
     check("max one live tenant per bed", sql("select count(*) from (select bed_id from tenants where status in ('ACTIVE','NOTICE') and bed_id is not null group by bed_id having count(*) > 1) x") == "0")
     check("max one open claim per invoice", sql("select count(*) from (select invoice_id from payments where status='CLAIMED' group by invoice_id having count(*) > 1) x") == "0")
     check("PAID invoices are fully paid", sql("select count(*) from invoices where status='PAID' and paid_amount < amount") == "0")
-    check("audit log still append-only", "append-only" in subprocess.run(["psql", DB, "-AtXc", "delete from audit_log where id = (select min(id) from audit_log)"],
+    check("audit log still append-only", "append-only" in subprocess.run(["psql", "-AtXc", "delete from audit_log where id = (select min(id) from audit_log)", DB],
                                                                          capture_output=True, text=True).stderr)
 
     passed = sum(1 for _, ok in RESULTS if ok)

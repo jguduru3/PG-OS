@@ -1,8 +1,31 @@
 name: ci
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  APP_JWT_SECRET: ci-secret-ci-secret-ci-secret-0123456789abcdef
+  APP_ID_ENCRYPTION_KEY: AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=
+  APP_AUTH_RATE_LIMIT: "100000"
+  APP_CORS_ORIGINS: http://localhost:4173
+  APP_PUBLIC_BASE_URL: http://localhost:4173
+  APP_JOBS_TOKEN: ci-jobs-token-0123456789abcdef
+  APP_ADMIN_TOKEN: ci-admin-token-0123456789abcdef
+
 jobs:
-  backend-and-web:
+  test:
+    name: Build and test (API, races, browser e2e)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16
@@ -15,29 +38,66 @@ jobs:
         with: { distribution: temurin, java-version: "21", cache: maven }
       - uses: actions/setup-node@v4
         with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
       - name: Build API
         run: mvn -B -f backend/pom.xml package -DskipTests
       - name: Build web app (typecheck + bundle)
-        run: cd frontend && npm ci && npm run build
+        working-directory: frontend
+        run: npm ci && npm run build
+
       - name: Start API
-        env:
-          APP_JWT_SECRET: ci-secret-ci-secret-ci-secret-0123456789abcdef
-          APP_ID_ENCRYPTION_KEY: AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=
-          APP_AUTH_RATE_LIMIT: "100000"
-          APP_CORS_ORIGINS: http://localhost:4173
-          APP_JOBS_TOKEN: ci-jobs-token-0123456789abcdef
-          APP_ADMIN_TOKEN: ci-admin-token-0123456789abcdef
         run: |
-          java -Duser.timezone=Asia/Kolkata -jar backend/target/pg-control-1.0.0.jar > api.log 2>&1 &
-          for i in $(seq 1 60); do curl -sf localhost:8080/actuator/health && break; sleep 2; done
-      - name: API tests (139 checks)
-        run: pip install requests openpyxl && JOBS_TOKEN=ci-jobs-token-0123456789abcdef ADMIN_TOKEN=ci-admin-token-0123456789abcdef python3 backend/tests/api_test.py
+          mkdir -p ci-data
+          APP_STORAGE_DIR=ci-data java -Duser.timezone=Asia/Kolkata -jar backend/target/pg-control-1.0.0.jar > api.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf localhost:8080/actuator/health && exit 0; sleep 2; done
+          echo "API did not become healthy"; exit 1
+
+      - name: Install test tools
+        run: pip install requests openpyxl
+
+      - name: API functional tests (every module, roles, tenant isolation)
+        env: { JOBS_TOKEN: "${{ env.APP_JOBS_TOKEN }}", ADMIN_TOKEN: "${{ env.APP_ADMIN_TOKEN }}", PUBLIC_BASE_URL: "${{ env.APP_PUBLIC_BASE_URL }}" }
+        run: python backend/tests/api_test.py
+
       - name: Race-condition tests
-        run: DB="host=localhost dbname=pgcontrol user=pgcontrol password=pgcontrol" python3 backend/stress/concurrency_test.py
+        env: { DB: "host=localhost dbname=pgcontrol user=pgcontrol password=pgcontrol" }
+        run: python backend/stress/concurrency_test.py
+
       - name: Browser end-to-end tests
+        working-directory: frontend
         run: |
-          cd frontend && npx playwright install --with-deps chromium
-          (npx vite preview --port 4173 &) && sleep 3
-          npm install --no-save playwright && node e2e/run.mjs
-      - if: failure()
-        run: tail -200 api.log
+          echo "window.__PGC_CONFIG__ = { apiUrl: 'http://localhost:8080' };" > dist/config.js
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          (npx vite preview --port 4173 --strictPort &) && sleep 3
+          WEB_URL=http://localhost:4173 API_URL=http://localhost:8080 node e2e/run.mjs
+
+      - name: API log on failure
+        if: failure()
+        run: tail -300 api.log
+      - name: Upload e2e screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output
+          path: |
+            frontend/e2e/screenshots/
+            api.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  docker:
+    name: Container images build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build API image
+        uses: docker/build-push-action@v6
+        with: { context: backend, push: false, cache-from: type=gha, cache-to: "type=gha,mode=max" }
+      - name: Build web image
+        uses: docker/build-push-action@v6
+        with: { context: frontend, push: false, cache-from: type=gha, cache-to: "type=gha,mode=max" }

@@ -41,6 +41,14 @@ cd frontend && npm install && npm run dev                # UI on :5173, calls th
 | `backend/stress/` k6 — per-module load (see report) | see [STRESS-TEST-REPORT](docs/STRESS-TEST-REPORT.md) |
 | `frontend/e2e/run.mjs` — browser end-to-end, owner + tenant flows, en/te/hi | 38 / 38 |
 
+## CI/CD
+
+| Workflow | When | What |
+|---|---|---|
+| `.github/workflows/ci.yml` | every push to `main` and every PR | builds API + web, runs API, race-condition and browser e2e suites against Postgres 16, builds both Docker images |
+| `.github/workflows/deploy.yml` | after CI passes on `main`, `v*` tags, or by hand | publishes `ghcr.io/<owner>/pg-os-api` and `pg-os-web` images; if `GCP_PROJECT_ID` (variable) and `GCP_WORKLOAD_IDENTITY_PROVIDER` / `GCP_SERVICE_ACCOUNT` (secrets) are set, rolls out to the Cloud Run services created by `deploy/gcp/deploy.sh`, gated by the `production` environment |
+| `.github/dependabot.yml` | weekly | dependency update PRs (Maven, npm, Actions, Docker) |
+
 Prebuilt, tested artifacts: `backend/dist/pg-control-1.0.0.jar` (+ `.sha256`) and `frontend/dist/`.
 
 More: [Architecture](docs/ARCHITECTURE.md) · [API](docs/BACKEND-API.md)
