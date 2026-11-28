@@ -1,0 +1,84 @@
+{
+  "module": "rent",
+  "steps": [
+    {
+      "step": "step_010vu",
+      "vus": 10,
+      "requests": 2818,
+      "rps": 93.9,
+      "p50": 5.1,
+      "p95": 14.3,
+      "p99": 32.1,
+      "max": 713.4,
+      "errorRate": 0
+    },
+    {
+      "step": "step_025vu",
+      "vus": 25,
+      "requests": 6952,
+      "rps": 231.7,
+      "p50": 5,
+      "p95": 16.7,
+      "p99": 29.6,
+      "max": 1287.3,
+      "errorRate": 0
+    },
+    {
+      "step": "step_050vu",
+      "vus": 50,
+      "requests": 12986,
+      "rps": 432.9,
+      "p50": 7.2,
+      "p95": 33.1,
+      "p99": 65.4,
+      "max": 3338.3,
+      "errorRate": 0
+    },
+    {
+      "step": "step_100vu",
+      "vus": 100,
+      "requests": 20283,
+      "rps": 676.1,
+      "p50": 27.9,
+      "p95": 103.9,
+      "p99": 178.7,
+      "max": 6069.3,
+      "errorRate": 0
+    }
+  ],
+  "endpoints": {
+    "POST /api/auth/login": {
+      "p95": 5658.7,
+      "avg": 1917.5
+    },
+    "GET /api/invoices/reminders": {
+      "p95": 57.7,
+      "avg": 15.7
+    },
+    "GET /api/payments/pending": {
+      "p95": 52.3,
+      "avg": 13.4
+    },
+    "POST /api/invoices/{id}/mark-paid": {
+      "p95": 92.7,
+      "avg": 29.7
+    },
+    "GET /api/properties": {
+      "p95": 47,
+      "avg": 13
+    },
+    "GET /api/tenants": {
+      "p95": 69.7,
+      "avg": 19.2
+    },
+    "GET /api/invoices": {
+      "p95": 65.8,
+      "avg": 19.7
+    }
+  },
+  "checksPassRate": 1,
+  "businessErrors": 0,
+  "thresholdsFailed": [
+    "http_req_duration{name:POST /api/auth/login}"
+  ]
+}

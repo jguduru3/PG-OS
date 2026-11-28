@@ -1,0 +1,200 @@
+{
+  "module": "mixed",
+  "steps": [
+    {
+      "step": "step_150vu",
+      "vus": 150,
+      "requests": 20136,
+      "rps": 671.2,
+      "p50": 53.3,
+      "p95": 317.9,
+      "p99": 1002.9,
+      "max": 10776.7,
+      "errorRate": 0.97
+    },
+    {
+      "step": "step_200vu",
+      "vus": 200,
+      "requests": 22892,
+      "rps": 763.1,
+      "p50": 42.8,
+      "p95": 395.1,
+      "p99": 4099.7,
+      "max": 11447.8,
+      "errorRate": 9.86
+    },
+    {
+      "step": "step_300vu",
+      "vus": 300,
+      "requests": 25852,
+      "rps": 861.7,
+      "p50": 97.6,
+      "p95": 951.4,
+      "p99": 2108.4,
+      "max": 11769.4,
+      "errorRate": 0.4
+    }
+  ],
+  "endpoints": {
+    "GET /api/dashboard": {
+      "p95": 578.1,
+      "avg": 159.6
+    },
+    "POST /api/tenants/{id}/move-out": {
+      "p95": 558.6,
+      "avg": 139.3
+    },
+    "GET /api/tenants?filter": {
+      "p95": 575.6,
+      "avg": 143.1
+    },
+    "POST /api/requests/{id}/start": {
+      "p95": 607.6,
+      "avg": 150.7
+    },
+    "GET /api/invoices/reminders": {
+      "p95": 437.4,
+      "avg": 127.2
+    },
+    "POST /api/tenant-app/requests": {
+      "p95": 615.8,
+      "avg": 159
+    },
+    "GET /api/food/menu": {
+      "p95": 604.8,
+      "avg": 140
+    },
+    "GET /api/payments/pending": {
+      "p95": 632.6,
+      "avg": 144.4
+    },
+    "GET /api/tenants": {
+      "p95": 570,
+      "avg": 141.1
+    },
+    "PUT /api/tenant-app/meals": {
+      "p95": 590,
+      "avg": 141.6
+    },
+    "GET /api/receipts/{id}/html": {
+      "p95": 558.1,
+      "avg": 128
+    },
+    "GET /api/tenants/{id}/receipts": {
+      "p95": 581.8,
+      "avg": 144
+    },
+    "GET /api/properties/{id}/beds": {
+      "p95": 581.3,
+      "avg": 136.6
+    },
+    "POST /api/tenant-app/invoices/{id}/claim": {
+      "p95": 728.7,
+      "avg": 179.9
+    },
+    "GET /api/requests": {
+      "p95": 503.2,
+      "avg": 140.2
+    },
+    "GET /api/tenants/search": {
+      "p95": 513,
+      "avg": 134.5
+    },
+    "POST /api/food/purchases": {
+      "p95": 429.6,
+      "avg": 134.9
+    },
+    "POST /api/expenses": {
+      "p95": 529.6,
+      "avg": 149.1
+    },
+    "GET /api/beds/empty": {
+      "p95": 514.5,
+      "avg": 128.9
+    },
+    "GET /api/expenses": {
+      "p95": 460.9,
+      "avg": 129.7
+    },
+    "GET /api/tenants/{id}": {
+      "p95": 544.5,
+      "avg": 137.5
+    },
+    "POST /api/auth/login": {
+      "p95": 10194,
+      "avg": 1640
+    },
+    "GET /api/properties": {
+      "p95": 493.8,
+      "avg": 134.6
+    },
+    "GET /api/tenant-app/menu": {
+      "p95": 542.1,
+      "avg": 143.6
+    },
+    "POST /api/tenants": {
+      "p95": 565.8,
+      "avg": 154.9
+    },
+    "POST /api/payments/{id}/reject": {
+      "p95": 632.6,
+      "avg": 158.3
+    },
+    "GET /api/tenants/{id}/hra": {
+      "p95": 489.9,
+      "avg": 117.4
+    },
+    "GET /api/food/plates": {
+      "p95": 497.6,
+      "avg": 127.3
+    },
+    "GET /api/invoices": {
+      "p95": 579.3,
+      "avg": 143.3
+    },
+    "GET /api/expenses/by-category": {
+      "p95": 640.4,
+      "avg": 151.6
+    },
+    "GET /api/tenant-app/invoices": {
+      "p95": 588.4,
+      "avg": 129.7
+    },
+    "GET /api/tenant-app/receipts": {
+      "p95": 458.2,
+      "avg": 114.3
+    },
+    "POST /api/requests/{id}/done": {
+      "p95": 497,
+      "avg": 130.1
+    },
+    "POST /api/auth/tenant": {
+      "p95": 506.4,
+      "avg": 122.4
+    },
+    "POST /api/invoices/{id}/mark-paid": {
+      "p95": 620,
+      "avg": 181.3
+    },
+    "GET /api/tenant-app/me": {
+      "p95": 559.3,
+      "avg": 126.1
+    },
+    "GET /api/insights": {
+      "p95": 559.7,
+      "avg": 140.9
+    },
+    "GET /api/food/cost-per-plate": {
+      "p95": 670.8,
+      "avg": 155.8
+    }
+  },
+  "checksPassRate": 0.9616988014590933,
+  "businessErrors": 4998,
+  "thresholdsFailed": [
+    "checks",
+    "http_req_failed",
+    "http_req_failed{scenario:step_200vu}",
+    "http_req_duration{name:POST /api/auth/login}"
+  ]
+}

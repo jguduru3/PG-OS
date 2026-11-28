@@ -1,0 +1,12 @@
+# Production: management endpoints on a separate port that is not exposed publicly.
+management:
+  server:
+    port: 8081
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:30}
+logging:
+  structured:
+    format:
+      console: ecs

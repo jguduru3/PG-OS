@@ -1,0 +1,99 @@
+=== auth (13:58:17) ===
+
+MODULE auth
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   1402   46.7   165.4   394.3   522.6      0
+  step_025vu   25   1449   48.3    19.1  1104.1  1347.2      0
+  step_050vu   50   1578   52.6    13.3  2233.6  2427.1      0
+  step_100vu  100   1779   59.3    11.2  4137.2  4215.9      0
+  checks 100.00%  business errors 0  thresholds failed: http_req_duration, http_req_duration{scenario:step_100vu}, http_req_duration{scenario:step_050vu}
+=== beds (14:00:26) ===
+
+MODULE beds
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   5474  182.5     2.9     9.4    20.2      0
+  step_025vu   25  13357  445.2     2.9    12.1      29      0
+  step_050vu   50  24870    829     4.7    22.3    37.9      0
+  step_100vu  100  39107 1303.6    14.1    66.4   116.4      0
+  checks 100.00%  business errors 0  thresholds failed: none
+=== tenants (14:02:33) ===
+
+MODULE tenants
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   3331    111     2.5    10.1    20.2      0
+  step_025vu   25   8104  270.1     2.7    10.5    25.4      0
+  step_050vu   50  15555  518.5     3.9    18.9    43.5      0
+  step_100vu  100  27324  910.8    10.6    53.8   105.5      0
+  checks 100.00%  business errors 0  thresholds failed: none
+=== rent (14:04:39) ===
+
+MODULE rent
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   2818   93.9     5.1    14.3    32.1      0
+  step_025vu   25   6952  231.7       5    16.7    29.6      0
+  step_050vu   50  12986  432.9     7.2    33.1    65.4      0
+  step_100vu  100  20283  676.1    27.9   103.9   178.7      0
+  checks 100.00%  business errors 0  thresholds failed: http_req_duration{name:POST /api/auth/login}
+=== receipts (14:06:46) ===
+
+MODULE receipts
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   8064  268.8     2.6     7.3    11.6      0
+  step_025vu   25  19863  662.1     2.5     9.1    17.4      0
+  step_050vu   50  34398 1146.6     4.5    26.6      51      0
+  step_100vu  100  44895 1496.5    17.9    88.9   174.1      0
+  checks 100.00%  business errors 0  thresholds failed: http_req_duration{name:POST /api/auth/login}
+=== food (14:08:52) ===
+
+MODULE food
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   3072  102.4     2.7     7.6    14.8   1.04
+  step_025vu   25   7642  254.7     2.4     7.8    15.4   1.16
+  step_050vu   50  14764  492.1       3    11.5      22   1.35
+  step_100vu  100  27141  904.7     6.6    34.9      62   1.37
+  checks 100.00%  business errors 0  thresholds failed: http_req_failed
+=== expenses (14:10:59) ===
+
+MODULE expenses
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   2868   95.6     3.2     7.7    16.1      0
+  step_025vu   25   7092  236.4       3     8.8    18.3      0
+  step_050vu   50  13757  458.6     3.4    11.3    22.9      0
+  step_100vu  100  25293  843.1     7.7    34.3    57.2      0
+  checks 100.00%  business errors 0  thresholds failed: none
+=== requests (14:13:05) ===
+
+MODULE requests
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   6013  200.4     2.5     5.9    12.4      0
+  step_025vu   25  14608  486.9       3     9.9    20.6      0
+  step_050vu   50  26056  868.5     7.1    23.5    40.4      0
+  step_100vu  100  31451 1048.4    28.3   137.3   264.7      0
+  checks 100.00%  business errors 0  thresholds failed: none
+=== insights (14:15:12) ===
+
+MODULE insights
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   2895   96.5     2.9     5.9    16.4      0
+  step_025vu   25   7139    238     2.7     7.3    18.3      0
+  step_050vu   50  13604  453.5     3.1    14.4    55.7      0
+  step_100vu  100  25140    838     6.1      41    91.6      0
+  checks 100.00%  business errors 0  thresholds failed: none
+=== tenantapp (14:17:19) ===
+
+MODULE tenantapp
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   3905  130.2     1.6     5.1     9.4      0
+  step_025vu   25   9668  322.3     1.5     4.9     9.2      0
+  step_050vu   50  18599    620       2    10.4      41      0
+  step_100vu  100  33246 1108.2     4.3    25.9    57.5      0
+  checks 100.00%  business errors 0  thresholds failed: none
+=== mixed (14:19:25) ===
+
+MODULE mixed
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   3975  132.5     2.2       6    11.2    0.1
+  step_025vu   25   9782  326.1     2.4     7.7    14.6   0.07
+  step_050vu   50  18612  620.4     3.4    15.2    33.8   0.13
+  step_100vu  100  29768  992.3    14.6    66.7   122.2   0.08
+  checks 100.00%  business errors 0  thresholds failed: none

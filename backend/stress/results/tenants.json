@@ -1,0 +1,90 @@
+{
+  "module": "tenants",
+  "steps": [
+    {
+      "step": "step_010vu",
+      "vus": 10,
+      "requests": 3331,
+      "rps": 111,
+      "p50": 2.5,
+      "p95": 10.1,
+      "p99": 20.2,
+      "max": 681.1,
+      "errorRate": 0
+    },
+    {
+      "step": "step_025vu",
+      "vus": 25,
+      "requests": 8104,
+      "rps": 270.1,
+      "p50": 2.7,
+      "p95": 10.5,
+      "p99": 25.4,
+      "max": 1338.8,
+      "errorRate": 0
+    },
+    {
+      "step": "step_050vu",
+      "vus": 50,
+      "requests": 15555,
+      "rps": 518.5,
+      "p50": 3.9,
+      "p95": 18.9,
+      "p99": 43.5,
+      "max": 3116.6,
+      "errorRate": 0
+    },
+    {
+      "step": "step_100vu",
+      "vus": 100,
+      "requests": 27324,
+      "rps": 910.8,
+      "p50": 10.6,
+      "p95": 53.8,
+      "p99": 105.5,
+      "max": 5382.5,
+      "errorRate": 0
+    }
+  ],
+  "endpoints": {
+    "GET /api/tenants": {
+      "p95": 53.6,
+      "avg": 15.2
+    },
+    "GET /api/beds/empty": {
+      "p95": 35,
+      "avg": 9.6
+    },
+    "POST /api/tenants": {
+      "p95": 54.7,
+      "avg": 17.6
+    },
+    "POST /api/auth/login": {
+      "p95": 4540.8,
+      "avg": 1689.7
+    },
+    "GET /api/tenants/{id}": {
+      "p95": 31.7,
+      "avg": 8.9
+    },
+    "GET /api/properties": {
+      "p95": 60.1,
+      "avg": 15.3
+    },
+    "GET /api/tenants/search": {
+      "p95": 34.9,
+      "avg": 9.8
+    },
+    "POST /api/tenants/{id}/move-out": {
+      "p95": 44.4,
+      "avg": 13.5
+    },
+    "GET /api/tenants?filter": {
+      "p95": 42.9,
+      "avg": 12.1
+    }
+  },
+  "checksPassRate": 1,
+  "businessErrors": 0,
+  "thresholdsFailed": []
+}

@@ -1,0 +1,10 @@
+# Serves the already-built, tested dist/ folder (no Node needed).
+FROM nginx:1.27-alpine
+COPY docker/nginx.conf.tpl /etc/nginx/pgc.conf.tpl
+COPY docker/security-headers.conf /etc/nginx/pgc-headers.conf
+COPY docker/entrypoint.sh /entrypoint.sh
+COPY dist /usr/share/nginx/html
+RUN chmod +x /entrypoint.sh && rm -f /etc/nginx/conf.d/default.conf
+ENV PORT=8080
+EXPOSE 8080
+ENTRYPOINT ["/entrypoint.sh"]

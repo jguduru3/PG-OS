@@ -1,0 +1,74 @@
+{
+  "module": "insights",
+  "steps": [
+    {
+      "step": "step_010vu",
+      "vus": 10,
+      "requests": 2895,
+      "rps": 96.5,
+      "p50": 2.9,
+      "p95": 5.9,
+      "p99": 16.4,
+      "max": 553.5,
+      "errorRate": 0
+    },
+    {
+      "step": "step_025vu",
+      "vus": 25,
+      "requests": 7139,
+      "rps": 238,
+      "p50": 2.7,
+      "p95": 7.3,
+      "p99": 18.3,
+      "max": 1274.2,
+      "errorRate": 0
+    },
+    {
+      "step": "step_050vu",
+      "vus": 50,
+      "requests": 13604,
+      "rps": 453.5,
+      "p50": 3.1,
+      "p95": 14.4,
+      "p99": 55.7,
+      "max": 3143.3,
+      "errorRate": 0
+    },
+    {
+      "step": "step_100vu",
+      "vus": 100,
+      "requests": 25140,
+      "rps": 838,
+      "p50": 6.1,
+      "p95": 41,
+      "p99": 91.6,
+      "max": 5481.9,
+      "errorRate": 0
+    }
+  ],
+  "endpoints": {
+    "GET /api/insights": {
+      "p95": 11.4,
+      "avg": 3.8
+    },
+    "POST /api/auth/login": {
+      "p95": 4760.9,
+      "avg": 1851.6
+    },
+    "GET /api/properties": {
+      "p95": 49,
+      "avg": 13
+    },
+    "GET /api/tenants": {
+      "p95": 49.3,
+      "avg": 12.1
+    },
+    "GET /api/dashboard": {
+      "p95": 36.5,
+      "avg": 10.9
+    }
+  },
+  "checksPassRate": 1,
+  "businessErrors": 0,
+  "thresholdsFailed": []
+}

@@ -1,0 +1,43 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  backend-and-web:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_DB: pgcontrol, POSTGRES_USER: pgcontrol, POSTGRES_PASSWORD: pgcontrol }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U pgcontrol" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21", cache: maven }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - name: Build API
+        run: mvn -B -f backend/pom.xml package -DskipTests
+      - name: Build web app (typecheck + bundle)
+        run: cd frontend && npm ci && npm run build
+      - name: Start API
+        env:
+          APP_JWT_SECRET: ci-secret-ci-secret-ci-secret-0123456789abcdef
+          APP_ID_ENCRYPTION_KEY: AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=
+          APP_AUTH_RATE_LIMIT: "100000"
+          APP_CORS_ORIGINS: http://localhost:4173
+          APP_JOBS_TOKEN: ci-jobs-token-0123456789abcdef
+          APP_ADMIN_TOKEN: ci-admin-token-0123456789abcdef
+        run: |
+          java -Duser.timezone=Asia/Kolkata -jar backend/target/pg-control-1.0.0.jar > api.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:8080/actuator/health && break; sleep 2; done
+      - name: API tests (139 checks)
+        run: pip install requests openpyxl && JOBS_TOKEN=ci-jobs-token-0123456789abcdef ADMIN_TOKEN=ci-admin-token-0123456789abcdef python3 backend/tests/api_test.py
+      - name: Race-condition tests
+        run: DB="host=localhost dbname=pgcontrol user=pgcontrol password=pgcontrol" python3 backend/stress/concurrency_test.py
+      - name: Browser end-to-end tests
+        run: |
+          cd frontend && npx playwright install --with-deps chromium
+          (npx vite preview --port 4173 &) && sleep 3
+          npm install --no-save playwright && node e2e/run.mjs
+      - if: failure()
+        run: tail -200 api.log

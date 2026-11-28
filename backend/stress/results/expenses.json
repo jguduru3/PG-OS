@@ -1,0 +1,78 @@
+{
+  "module": "expenses",
+  "steps": [
+    {
+      "step": "step_010vu",
+      "vus": 10,
+      "requests": 2868,
+      "rps": 95.6,
+      "p50": 3.2,
+      "p95": 7.7,
+      "p99": 16.1,
+      "max": 530.2,
+      "errorRate": 0
+    },
+    {
+      "step": "step_025vu",
+      "vus": 25,
+      "requests": 7092,
+      "rps": 236.4,
+      "p50": 3,
+      "p95": 8.8,
+      "p99": 18.3,
+      "max": 1192.5,
+      "errorRate": 0
+    },
+    {
+      "step": "step_050vu",
+      "vus": 50,
+      "requests": 13757,
+      "rps": 458.6,
+      "p50": 3.4,
+      "p95": 11.3,
+      "p99": 22.9,
+      "max": 2677.5,
+      "errorRate": 0
+    },
+    {
+      "step": "step_100vu",
+      "vus": 100,
+      "requests": 25293,
+      "rps": 843.1,
+      "p50": 7.7,
+      "p95": 34.3,
+      "p99": 57.2,
+      "max": 3376.2,
+      "errorRate": 0
+    }
+  ],
+  "endpoints": {
+    "POST /api/auth/login": {
+      "p95": 3095,
+      "avg": 1378.9
+    },
+    "GET /api/expenses": {
+      "p95": 26.7,
+      "avg": 8
+    },
+    "GET /api/expenses/by-category": {
+      "p95": 20.8,
+      "avg": 6.2
+    },
+    "GET /api/tenants": {
+      "p95": 27.9,
+      "avg": 7.7
+    },
+    "POST /api/expenses": {
+      "p95": 28.9,
+      "avg": 9
+    },
+    "GET /api/properties": {
+      "p95": 20.9,
+      "avg": 6.6
+    }
+  },
+  "checksPassRate": 1,
+  "businessErrors": 0,
+  "thresholdsFailed": []
+}

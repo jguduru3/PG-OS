@@ -1,0 +1,206 @@
+{
+  "module": "mixed",
+  "steps": [
+    {
+      "step": "step_010vu",
+      "vus": 10,
+      "requests": 3975,
+      "rps": 132.5,
+      "p50": 2.2,
+      "p95": 6,
+      "p99": 11.2,
+      "max": 452.9,
+      "errorRate": 0.1
+    },
+    {
+      "step": "step_025vu",
+      "vus": 25,
+      "requests": 9782,
+      "rps": 326.1,
+      "p50": 2.4,
+      "p95": 7.7,
+      "p99": 14.6,
+      "max": 1084.2,
+      "errorRate": 0.07
+    },
+    {
+      "step": "step_050vu",
+      "vus": 50,
+      "requests": 18612,
+      "rps": 620.4,
+      "p50": 3.4,
+      "p95": 15.2,
+      "p99": 33.8,
+      "max": 3135.7,
+      "errorRate": 0.13
+    },
+    {
+      "step": "step_100vu",
+      "vus": 100,
+      "requests": 29768,
+      "rps": 992.3,
+      "p50": 14.6,
+      "p95": 66.7,
+      "p99": 122.2,
+      "max": 4264.5,
+      "errorRate": 0.08
+    }
+  ],
+  "endpoints": {
+    "GET /api/tenant-app/receipts": {
+      "p95": 40.5,
+      "avg": 10.6
+    },
+    "POST /api/requests/{id}/start": {
+      "p95": 48.7,
+      "avg": 14.5
+    },
+    "GET /api/payments/pending": {
+      "p95": 39.2,
+      "avg": 10.3
+    },
+    "GET /api/tenants/{id}/hra": {
+      "p95": 36.8,
+      "avg": 9.9
+    },
+    "GET /api/expenses/by-category": {
+      "p95": 38.3,
+      "avg": 10.1
+    },
+    "POST /api/tenant-app/invoices/{id}/claim": {
+      "p95": 49.2,
+      "avg": 16.5
+    },
+    "GET /api/tenants/{id}/receipts": {
+      "p95": 44.1,
+      "avg": 12.3
+    },
+    "GET /api/beds/empty": {
+      "p95": 36.7,
+      "avg": 10.2
+    },
+    "GET /api/expenses": {
+      "p95": 43.8,
+      "avg": 12.7
+    },
+    "GET /api/tenant-app/me": {
+      "p95": 38.7,
+      "avg": 10.3
+    },
+    "GET /api/food/plates": {
+      "p95": 43.4,
+      "avg": 11.7
+    },
+    "POST /api/tenant-app/requests": {
+      "p95": 60.5,
+      "avg": 18.5
+    },
+    "GET /api/tenants": {
+      "p95": 68,
+      "avg": 16.9
+    },
+    "POST /api/tenants/{id}/move-out": {
+      "p95": 52.1,
+      "avg": 14.8
+    },
+    "POST /api/auth/login": {
+      "p95": 3942.1,
+      "avg": 1563.8
+    },
+    "GET /api/properties/{id}/beds": {
+      "p95": 40.4,
+      "avg": 11.4
+    },
+    "GET /api/tenant-app/menu": {
+      "p95": 36.1,
+      "avg": 9.5
+    },
+    "POST /api/tenants": {
+      "p95": 62.7,
+      "avg": 18.5
+    },
+    "GET /api/tenants/{id}": {
+      "p95": 38,
+      "avg": 10.3
+    },
+    "POST /api/payments/{id}/reject": {
+      "p95": 57.6,
+      "avg": 15.3
+    },
+    "POST /api/expenses": {
+      "p95": 48.8,
+      "avg": 14.5
+    },
+    "GET /api/insights": {
+      "p95": 35.9,
+      "avg": 9
+    },
+    "GET /api/food/cost-per-plate": {
+      "p95": 52.7,
+      "avg": 15.4
+    },
+    "POST /api/requests/{id}/done": {
+      "p95": 52.6,
+      "avg": 14.1
+    },
+    "GET /api/tenant-app/invoices": {
+      "p95": 41.7,
+      "avg": 10.6
+    },
+    "GET /api/properties": {
+      "p95": 82.7,
+      "avg": 15.6
+    },
+    "GET /api/invoices/reminders": {
+      "p95": 39.1,
+      "avg": 11.4
+    },
+    "GET /api/receipts/{id}/html": {
+      "p95": 35.4,
+      "avg": 9.3
+    },
+    "POST /api/auth/tenant": {
+      "p95": 29,
+      "avg": 7.4
+    },
+    "GET /api/tenants/search": {
+      "p95": 38.5,
+      "avg": 11.3
+    },
+    "GET /api/dashboard": {
+      "p95": 62.8,
+      "avg": 18.2
+    },
+    "GET /api/food/menu": {
+      "p95": 32.9,
+      "avg": 9.3
+    },
+    "GET /api/invoices": {
+      "p95": 54,
+      "avg": 15.4
+    },
+    "POST /api/food/purchases": {
+      "p95": 51,
+      "avg": 13.4
+    },
+    "POST /api/invoices/{id}/mark-paid": {
+      "p95": 78.2,
+      "avg": 23.6
+    },
+    "PUT /api/tenant-app/meals": {
+      "p95": 48.4,
+      "avg": 13.3
+    },
+    "GET /api/tenants?filter": {
+      "p95": 46.2,
+      "avg": 13.1
+    },
+    "GET /api/requests": {
+      "p95": 45.8,
+      "avg": 12.9
+    }
+  },
+  "checksPassRate": 1,
+  "businessErrors": 0,
+  "thresholdsFailed": []
+}

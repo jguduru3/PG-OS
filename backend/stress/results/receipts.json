@@ -1,0 +1,80 @@
+{
+  "module": "receipts",
+  "steps": [
+    {
+      "step": "step_010vu",
+      "vus": 10,
+      "requests": 8064,
+      "rps": 268.8,
+      "p50": 2.6,
+      "p95": 7.3,
+      "p99": 11.6,
+      "max": 684.3,
+      "errorRate": 0
+    },
+    {
+      "step": "step_025vu",
+      "vus": 25,
+      "requests": 19863,
+      "rps": 662.1,
+      "p50": 2.5,
+      "p95": 9.1,
+      "p99": 17.4,
+      "max": 1237.8,
+      "errorRate": 0
+    },
+    {
+      "step": "step_050vu",
+      "vus": 50,
+      "requests": 34398,
+      "rps": 1146.6,
+      "p50": 4.5,
+      "p95": 26.6,
+      "p99": 51,
+      "max": 3207.3,
+      "errorRate": 0
+    },
+    {
+      "step": "step_100vu",
+      "vus": 100,
+      "requests": 44895,
+      "rps": 1496.5,
+      "p50": 17.9,
+      "p95": 88.9,
+      "p99": 174.1,
+      "max": 7049.5,
+      "errorRate": 0
+    }
+  ],
+  "endpoints": {
+    "POST /api/auth/login": {
+      "p95": 6283.9,
+      "avg": 2168.9
+    },
+    "GET /api/receipts/{id}/html": {
+      "p95": 49.8,
+      "avg": 13.8
+    },
+    "GET /api/tenants/{id}/hra": {
+      "p95": 54,
+      "avg": 14.7
+    },
+    "GET /api/tenants/{id}/receipts": {
+      "p95": 61.6,
+      "avg": 16.6
+    },
+    "GET /api/tenants": {
+      "p95": 64.3,
+      "avg": 17.3
+    },
+    "GET /api/properties": {
+      "p95": 70,
+      "avg": 17.8
+    }
+  },
+  "checksPassRate": 1,
+  "businessErrors": 0,
+  "thresholdsFailed": [
+    "http_req_duration{name:POST /api/auth/login}"
+  ]
+}

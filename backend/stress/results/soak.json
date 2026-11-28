@@ -1,0 +1,175 @@
+{
+  "module": "mixed",
+  "steps": [
+    {
+      "step": "step_100vu",
+      "vus": 100,
+      "requests": 260873,
+      "rps": 869.6,
+      "p50": 25,
+      "p95": 101.2,
+      "p99": 174.1,
+      "max": 9259.1,
+      "errorRate": 0.11
+    }
+  ],
+  "endpoints": {
+    "GET /api/invoices": {
+      "p95": 103,
+      "avg": 39.8
+    },
+    "GET /api/payments/pending": {
+      "p95": 84.7,
+      "avg": 28.3
+    },
+    "GET /api/tenants/{id}": {
+      "p95": 85.9,
+      "avg": 28.9
+    },
+    "GET /api/properties": {
+      "p95": 190.1,
+      "avg": 41.6
+    },
+    "POST /api/tenants/{id}/move-out": {
+      "p95": 98.8,
+      "avg": 38
+    },
+    "GET /api/tenants": {
+      "p95": 128.7,
+      "avg": 28.3
+    },
+    "GET /api/properties/{id}/beds": {
+      "p95": 88.2,
+      "avg": 30.7
+    },
+    "GET /api/invoices/reminders": {
+      "p95": 83.4,
+      "avg": 30
+    },
+    "GET /api/tenants/{id}/receipts": {
+      "p95": 96,
+      "avg": 33.4
+    },
+    "GET /api/insights": {
+      "p95": 91.3,
+      "avg": 22.9
+    },
+    "GET /api/food/menu": {
+      "p95": 87.1,
+      "avg": 28.3
+    },
+    "POST /api/payments/{id}/reject": {
+      "p95": 113.1,
+      "avg": 43.6
+    },
+    "POST /api/requests/{id}/start": {
+      "p95": 103.7,
+      "avg": 41.5
+    },
+    "GET /api/tenant-app/invoices": {
+      "p95": 87.3,
+      "avg": 30.2
+    },
+    "GET /api/tenants/search": {
+      "p95": 89.3,
+      "avg": 31.4
+    },
+    "GET /api/tenant-app/receipts": {
+      "p95": 91.4,
+      "avg": 31.3
+    },
+    "POST /api/tenant-app/invoices/{id}/claim": {
+      "p95": 117.3,
+      "avg": 45.2
+    },
+    "GET /api/tenant-app/me": {
+      "p95": 90.4,
+      "avg": 30.4
+    },
+    "GET /api/expenses/by-category": {
+      "p95": 80.6,
+      "avg": 28.5
+    },
+    "POST /api/requests/{id}/done": {
+      "p95": 102.4,
+      "avg": 38.8
+    },
+    "POST /api/expenses": {
+      "p95": 103.6,
+      "avg": 40.7
+    },
+    "POST /api/invoices/{id}/mark-paid": {
+      "p95": 138.7,
+      "avg": 60.1
+    },
+    "GET /api/expenses": {
+      "p95": 97,
+      "avg": 36.6
+    },
+    "GET /api/food/plates": {
+      "p95": 94.2,
+      "avg": 33.8
+    },
+    "POST /api/tenants": {
+      "p95": 114.2,
+      "avg": 47.5
+    },
+    "POST /api/auth/login": {
+      "p95": 8338.7,
+      "avg": 3928.4
+    },
+    "POST /api/tenant-app/requests": {
+      "p95": 124.5,
+      "avg": 50.9
+    },
+    "GET /api/tenant-app/menu": {
+      "p95": 92.1,
+      "avg": 29.6
+    },
+    "POST /api/auth/tenant": {
+      "p95": 89.9,
+      "avg": 26.9
+    },
+    "GET /api/tenants?filter": {
+      "p95": 96.8,
+      "avg": 36.6
+    },
+    "GET /api/tenants/{id}/hra": {
+      "p95": 76.8,
+      "avg": 25.3
+    },
+    "GET /api/beds/empty": {
+      "p95": 81.2,
+      "avg": 27.4
+    },
+    "GET /api/dashboard": {
+      "p95": 115,
+      "avg": 46.4
+    },
+    "GET /api/receipts/{id}/html": {
+      "p95": 76.9,
+      "avg": 25.3
+    },
+    "GET /api/food/cost-per-plate": {
+      "p95": 96.6,
+      "avg": 38.1
+    },
+    "PUT /api/tenant-app/meals": {
+      "p95": 114.4,
+      "avg": 40
+    },
+    "GET /api/requests": {
+      "p95": 97.5,
+      "avg": 35.5
+    },
+    "POST /api/food/purchases": {
+      "p95": 100.9,
+      "avg": 39.1
+    }
+  },
+  "checksPassRate": 1,
+  "businessErrors": 0,
+  "thresholdsFailed": [
+    "http_req_duration{name:POST /api/auth/login}"
+  ]
+}

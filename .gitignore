@@ -1,0 +1,9 @@
+target/
+.env
+data/
+backups/
+*.log
+!backend/stress/results/*.log
+__pycache__/
+node_modules/
+frontend/e2e/screenshots/

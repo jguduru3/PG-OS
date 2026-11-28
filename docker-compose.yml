@@ -1,0 +1,66 @@
+# PG Control on one machine (office PC, a VM, or a laptop for a demo).
+#   cp .env.example .env   # fill in secrets
+#   docker compose up -d --build
+# Open http://<this-machine-ip>:8088 on phones on the same Wi-Fi. Works without internet.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pgcontrol
+      POSTGRES_USER: pgcontrol
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      TZ: Asia/Kolkata
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=512MB", "-c", "work_mem=8MB"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pgcontrol -d pgcontrol"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    image: pg-control-api:1.0.0
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/pgcontrol
+      DB_USER: pgcontrol
+    volumes: [uploads:/data]
+    # not published: the web container proxies /api to it (same origin, no CORS)
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8081 && printf 'GET /actuator/health/readiness HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 40s
+
+  web:
+    build: ./frontend
+    image: pg-control-web:1.0.0
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      API_URL: ""                       # same origin
+      API_UPSTREAM: http://api:8080     # nginx proxies /api and /internal here
+    ports: ["8088:8080"]
+
+  backup:
+    image: postgres:16
+    restart: unless-stopped
+    depends_on: [db]
+    environment:
+      PGPASSWORD: ${DB_PASSWORD}
+      TZ: Asia/Kolkata
+    volumes:
+      - ./backups:/backups
+      - ./deploy/backup.sh:/backup.sh:ro
+    entrypoint: ["bash", "/backup.sh"]
+
+volumes:
+  pgdata:
+  uploads:

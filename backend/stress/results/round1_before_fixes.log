@@ -1,0 +1,99 @@
+=== auth (13:31:35) ===
+
+MODULE auth
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   1288   42.9     144   563.1  1052.7   9.55
+  step_025vu   25   1427   47.6   184.7  1754.9    3268   5.19
+  step_050vu   50   1496   49.9   179.4  2452.5   26114   8.89
+  step_100vu  100   1554   51.8   322.4  9927.9 16286.7  11.13
+  checks 90.99%  business errors 492  thresholds failed: http_req_duration{scenario:step_100vu}, http_req_failed{scenario:step_025vu}, http_req_failed{scenario:step_050vu}, http_req_failed{scenario:step_100vu}, http_req_duration{name:GET /api/properties}, http_req_duration{scenario:step_025vu}, checks, http_req_failed, http_req_duration{scenario:step_050vu}, http_req_duration{name:GET /api/tenants}, http_req_failed{scenario:step_010vu}, http_req_duration
+=== beds (13:33:44) ===
+
+MODULE beds
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   5396  179.9     3.4    11.3    23.8      0
+  step_025vu   25  13353  445.1     2.9    11.7    26.8      0
+  step_050vu   50  24548  818.3     4.1    21.6    41.7      0
+  step_100vu  100  37709   1257    14.7    68.5   141.2      0
+  checks 100.00%  business errors 0  thresholds failed: none
+=== tenants (13:35:50) ===
+
+MODULE tenants
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   2967   98.9     2.5    10.2    42.7   4.75
+  step_025vu   25   7134  237.8     2.4       8    26.9   3.29
+  step_050vu   50  13761  458.7     3.2    13.4   136.4   4.16
+  step_100vu  100  24175  805.8     8.1    51.2   189.6   3.81
+  checks 95.74%  business errors 1871  thresholds failed: checks, http_req_failed
+=== rent (13:37:57) ===
+
+MODULE rent
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   2914   97.1     4.9    17.3    64.9      0
+  step_025vu   25   7171    239       5    19.7    54.3      0
+  step_050vu   50  13113  437.1     7.9    38.2   186.2      0
+  step_100vu  100  20598  686.6      28   113.2     328      0
+  checks 100.00%  business errors 0  thresholds failed: none
+=== receipts (13:40:03) ===
+
+MODULE receipts
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   7620    254       2     6.8    16.3  14.96
+  step_025vu   25  18670  622.3     2.5    10.7    25.6   8.92
+  step_050vu   50  33129 1104.3       4    23.4    49.3  12.64
+  step_100vu  100  45620 1520.7    13.2    83.3   182.4  15.35
+  checks 86.64%  business errors 13998  thresholds failed: http_req_failed, http_req_failed{scenario:step_025vu}, http_req_failed{scenario:step_050vu}, http_req_failed{scenario:step_010vu}, http_req_failed{scenario:step_100vu}, checks
+=== food (13:42:10) ===
+
+MODULE food
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   3090    103     2.6       7    15.8   4.89
+  step_025vu   25   7572  252.4     2.4     8.2      47   3.25
+  step_050vu   50  14420  480.7     3.1    13.2    40.8   3.88
+  step_100vu  100  26454  881.8     7.2    34.9    71.6   3.59
+  checks 97.35%  business errors 1358  thresholds failed: http_req_failed, checks
+=== expenses (13:44:16) ===
+
+MODULE expenses
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   2870   95.7     2.7     7.4    16.4      0
+  step_025vu   25   7041  234.7     2.5     7.7    33.5      0
+  step_050vu   50  13372  445.7     3.7    16.3   116.6      0
+  step_100vu  100  23799  793.3     9.5    51.9   313.1      0
+  checks 100.00%  business errors 0  thresholds failed: none
+=== requests (13:46:23) ===
+
+MODULE requests
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   3525  117.5     2.9    10.4    18.5  46.41
+  step_025vu   25   8470  282.3     3.6    17.6      46  45.48
+  step_050vu   50  15269    509     6.8    45.2    88.4  45.73
+  step_100vu  100  22028  734.3    27.2     143   328.5  46.06
+  checks 53.84%  business errors 22616  thresholds failed: http_req_failed{scenario:step_050vu}, http_req_failed{scenario:step_010vu}, http_req_failed{scenario:step_025vu}, http_req_failed, checks, http_req_failed{scenario:step_100vu}
+=== insights (13:48:29) ===
+
+MODULE insights
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   2705   90.2     8.4    21.9    47.7      0
+  step_025vu   25   6058  201.9    14.8    53.3   138.2      0
+  step_050vu   50   9585  319.5      39   119.6   343.1      0
+  step_100vu  100  10476  349.2   157.3   338.6   961.3      0
+  checks 100.00%  business errors 0  thresholds failed: none
+=== tenantapp (13:50:36) ===
+
+MODULE tenantapp
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   4418  147.3     1.7     8.6    88.2  22.68
+  step_025vu   25  10232  341.1     1.8    14.6    91.4  13.92
+  step_050vu   50  17204  573.5     4.9   105.2   192.3  17.48
+  step_100vu  100  20818  693.9    32.1   280.6   651.6  16.94
+  checks 81.63%  business errors 8960  thresholds failed: http_req_failed{scenario:step_010vu}, http_req_failed{scenario:step_100vu}, http_req_failed{scenario:step_025vu}, checks, http_req_failed, http_req_failed{scenario:step_050vu}
+=== mixed (13:52:43) ===
+
+MODULE mixed
+  step        vus   reqs    rps     p50     p95     p99   err%
+  step_010vu   10   3784  126.1     2.4    10.4    32.9   7.56
+  step_025vu   25   9149    305     2.9      15    44.1    5.4
+  step_050vu   50  16501    550     5.6    40.9   123.4   6.35
+  step_100vu  100  22716  757.2    29.4   160.8   331.9    6.5
+  checks 93.66%  business errors 3246  thresholds failed: http_req_failed{scenario:step_025vu}, http_req_failed, checks, http_req_failed{scenario:step_010vu}, http_req_failed{scenario:step_100vu}, http_req_failed{scenario:step_050vu}

@@ -1,0 +1,94 @@
+{
+  "module": "tenantapp",
+  "steps": [
+    {
+      "step": "step_010vu",
+      "vus": 10,
+      "requests": 3905,
+      "rps": 130.2,
+      "p50": 1.6,
+      "p95": 5.1,
+      "p99": 9.4,
+      "max": 543.9,
+      "errorRate": 0
+    },
+    {
+      "step": "step_025vu",
+      "vus": 25,
+      "requests": 9668,
+      "rps": 322.3,
+      "p50": 1.5,
+      "p95": 4.9,
+      "p99": 9.2,
+      "max": 1157.8,
+      "errorRate": 0
+    },
+    {
+      "step": "step_050vu",
+      "vus": 50,
+      "requests": 18599,
+      "rps": 620,
+      "p50": 2,
+      "p95": 10.4,
+      "p99": 41,
+      "max": 2526.1,
+      "errorRate": 0
+    },
+    {
+      "step": "step_100vu",
+      "vus": 100,
+      "requests": 33246,
+      "rps": 1108.2,
+      "p50": 4.3,
+      "p95": 25.9,
+      "p99": 57.5,
+      "max": 4700.9,
+      "errorRate": 0
+    }
+  ],
+  "endpoints": {
+    "POST /api/auth/login": {
+      "p95": 4017.9,
+      "avg": 1561.3
+    },
+    "POST /api/tenant-app/invoices/{id}/claim": {
+      "p95": 30.2,
+      "avg": 10.3
+    },
+    "GET /api/properties": {
+      "p95": 51,
+      "avg": 17.7
+    },
+    "GET /api/tenants": {
+      "p95": 47.4,
+      "avg": 15.9
+    },
+    "GET /api/tenant-app/me": {
+      "p95": 16,
+      "avg": 4.8
+    },
+    "GET /api/tenant-app/invoices": {
+      "p95": 16.4,
+      "avg": 4.9
+    },
+    "POST /api/auth/tenant": {
+      "p95": 17.6,
+      "avg": 4.7
+    },
+    "GET /api/tenant-app/receipts": {
+      "p95": 17.9,
+      "avg": 5.1
+    },
+    "GET /api/tenant-app/menu": {
+      "p95": 16.3,
+      "avg": 4.6
+    },
+    "POST /api/payments/{id}/reject": {
+      "p95": 28.3,
+      "avg": 9.1
+    }
+  },
+  "checksPassRate": 1,
+  "businessErrors": 0,
+  "thresholdsFailed": []
+}

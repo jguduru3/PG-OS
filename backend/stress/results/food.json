@@ -1,0 +1,92 @@
+{
+  "module": "food",
+  "steps": [
+    {
+      "step": "step_010vu",
+      "vus": 10,
+      "requests": 3072,
+      "rps": 102.4,
+      "p50": 2.7,
+      "p95": 7.6,
+      "p99": 14.8,
+      "max": 642.3,
+      "errorRate": 1.04
+    },
+    {
+      "step": "step_025vu",
+      "vus": 25,
+      "requests": 7642,
+      "rps": 254.7,
+      "p50": 2.4,
+      "p95": 7.8,
+      "p99": 15.4,
+      "max": 1125.1,
+      "errorRate": 1.16
+    },
+    {
+      "step": "step_050vu",
+      "vus": 50,
+      "requests": 14764,
+      "rps": 492.1,
+      "p50": 3,
+      "p95": 11.5,
+      "p99": 22,
+      "max": 2912.6,
+      "errorRate": 1.35
+    },
+    {
+      "step": "step_100vu",
+      "vus": 100,
+      "requests": 27141,
+      "rps": 904.7,
+      "p50": 6.6,
+      "p95": 34.9,
+      "p99": 62,
+      "max": 4885.2,
+      "errorRate": 1.37
+    }
+  ],
+  "endpoints": {
+    "POST /api/auth/login": {
+      "p95": 4345.6,
+      "avg": 1645.3
+    },
+    "POST /api/food/purchases": {
+      "p95": 31,
+      "avg": 9.2
+    },
+    "GET /api/food/menu": {
+      "p95": 20.4,
+      "avg": 5.8
+    },
+    "GET /api/food/cost-per-plate": {
+      "p95": 30.2,
+      "avg": 10.3
+    },
+    "PUT /api/tenant-app/meals": {
+      "p95": 27.8,
+      "avg": 7.9
+    },
+    "GET /api/tenants": {
+      "p95": 20.5,
+      "avg": 7.3
+    },
+    "GET /api/food/plates": {
+      "p95": 25.4,
+      "avg": 7.3
+    },
+    "GET /api/properties": {
+      "p95": 33.8,
+      "avg": 8.5
+    },
+    "POST /api/auth/tenant": {
+      "p95": 15.9,
+      "avg": 4.6
+    }
+  },
+  "checksPassRate": 1,
+  "businessErrors": 0,
+  "thresholdsFailed": [
+    "http_req_failed"
+  ]
+}
