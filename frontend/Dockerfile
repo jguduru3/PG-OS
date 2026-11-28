@@ -7,7 +7,7 @@ COPY . .
 RUN npm run build
 
 # ---- serve ----
-FROM nginx:1.27-alpine
+FROM nginx:1.31-alpine
 COPY docker/nginx.conf.tpl /etc/nginx/pgc.conf.tpl
 COPY docker/security-headers.conf /etc/nginx/pgc-headers.conf
 COPY docker/entrypoint.sh /entrypoint.sh
