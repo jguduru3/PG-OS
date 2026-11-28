@@ -7,7 +7,7 @@ COPY src src
 RUN mvn -B -q package -DskipTests
 
 # ---- run ----
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 RUN useradd --system --uid 10001 app && mkdir -p /data && chown app /data
 WORKDIR /app
 COPY --from=build /src/target/pg-control-1.0.0.jar app.jar
